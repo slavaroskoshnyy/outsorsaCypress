@@ -3,7 +3,7 @@
 import Form from "../../pageObjects/Form";
 import formData from "../../fixtures/forms.json";
 
-describe("Practice Form Tests", () => {
+describe("form testing", () => {
   const form = new Form();
 
   beforeEach(() => {
@@ -17,11 +17,11 @@ describe("Practice Form Tests", () => {
         .typeLastName(formData.lastName)
         .typeUserEmail(formData.userEmail)
         .checkGenderMale()
-        .typePhoneNumber(formData.userNumber)
+        .typePhoneNumber(formData.phoneNumber)
         .typeSubjects(formData.subjects)
         .checkHobbiesSport()
         .checkHobbiesMusic()
-        .clickUploadPicture(formData.imageURL)
+        .selectFileOfUploadPicture(formData.imageURL)
         .typeCurrentAddress(formData.address)
         .clickSelectState()
         .clickStateNRC()
@@ -41,11 +41,11 @@ describe("Practice Form Tests", () => {
         .typeLastName(formData.lastName)
         .typeUserEmail(formData.invalidEmail)
         .checkGenderMale()
-        .typePhoneNumber(formData.userNumber)
+        .typePhoneNumber(formData.phoneNumber)
         .typeSubjects(formData.subjects)
         .checkHobbiesSport()
         .checkHobbiesMusic()
-        .clickUploadPicture(formData.imageURL)
+        .selectFileOfUploadPicture(formData.imageURL)
         .typeCurrentAddress(formData.address)
         .clickSelectState()
         .clickStateNRC()
@@ -67,13 +67,15 @@ describe("Practice Form Tests", () => {
         .and("be.checked");
     });
 
-    it("interaction with checkboxes", () => {
+    it("interaction with checkboxes hobbies music", () => {
       form
         .checkHobbiesMusic()
         .getCheckboxHobbiesMusic()
         .should("exist")
         .and("be.checked");
+    });
 
+    it("interaction with checkboxes hobbies reading", () => {
       form
         .checkHobbiesReading()
         .getCheckboxHobbiesReading()
@@ -87,19 +89,28 @@ describe("Practice Form Tests", () => {
         .getDateOfBirth()
         .should("be.visible")
         .and("have.value", formData.dateOfBirth);
-
-      form.getDatepicker().should("be.visible");
     });
 
-    it("interaction with dropdowns", () => {
+    it("visible datepicker", () => {
+      form
+        .typeDateOfBirth(formData.dateOfBirth)
+        .getDatepicker()
+        .should("be.visible");
+    });
+
+    it("interaction with dropdowns select state", () => {
       form
         .clickSelectState()
         .clickStateNRC()
         .getValueSelectState()
         .should("be.visible")
         .and("have.text", formData.state[0]);
+    });
 
+    it("interaction with dropdowns select city", () => {
       form
+        .clickSelectState()
+        .clickStateNRC()
         .clickSelectCity()
         .clickCityDelhi()
         .getValueSelectCity()
@@ -114,10 +125,10 @@ describe("Practice Form Tests", () => {
         .typeLastName(formData.lastName)
         .typeUserEmail(formData.userEmail)
         .checkGenderMale()
-        .typePhoneNumber(formData.userNumber)
+        .typePhoneNumber(formData.phoneNumber)
         .checkHobbiesSport()
         .checkHobbiesMusic()
-        .clickUploadPicture(formData.imageURL)
+        .selectFileOfUploadPicture(formData.imageURL)
         .typeCurrentAddress(formData.address)
         .clickSelectState()
         .clickStateNRC()
@@ -134,11 +145,11 @@ describe("Practice Form Tests", () => {
         .typeFirstName(formData.firstName)
         .typeUserEmail(formData.userEmail)
         .checkGenderMale()
-        .typePhoneNumber(formData.userNumber)
+        .typePhoneNumber(formData.phoneNumber)
         .typeSubjects(formData.subjects)
         .checkHobbiesSport()
         .checkHobbiesMusic()
-        .clickUploadPicture(formData.imageURL)
+        .selectFileOfUploadPicture(formData.imageURL)
         .typeCurrentAddress(formData.address)
         .clickSelectState()
         .clickStateNRC()
@@ -155,11 +166,11 @@ describe("Practice Form Tests", () => {
         .typeFirstName(formData.firstName)
         .typeLastName(formData.lastName)
         .typeUserEmail(formData.userEmail)
-        .typePhoneNumber(formData.userNumber)
+        .typePhoneNumber(formData.phoneNumber)
         .typeSubjects(formData.subjects)
         .checkHobbiesSport()
         .checkHobbiesMusic()
-        .clickUploadPicture(formData.imageURL)
+        .selectFileOfUploadPicture(formData.imageURL)
         .typeCurrentAddress(formData.address)
         .clickSelectState()
         .clickStateNRC()
@@ -184,7 +195,7 @@ describe("Practice Form Tests", () => {
         .checkGenderMale()
         .checkHobbiesSport()
         .checkHobbiesMusic()
-        .clickUploadPicture(formData.imageURL)
+        .selectFileOfUploadPicture(formData.imageURL)
         .typeCurrentAddress(formData.address)
         .clickSelectState()
         .clickStateNRC()
@@ -203,11 +214,11 @@ describe("Practice Form Tests", () => {
         .typeFirstName(formData.firstName)
         .typeLastName(formData.lastName)
         .checkGenderMale()
-        .typePhoneNumber(formData.userNumber)
+        .typePhoneNumber(formData.phoneNumber)
         .typeSubjects(formData.subjects)
         .checkHobbiesSport()
         .checkHobbiesMusic()
-        .clickUploadPicture(formData.imageURL)
+        .selectFileOfUploadPicture(formData.imageURL)
         .typeCurrentAddress(formData.address)
         .clickSelectState()
         .clickStateNRC()
@@ -227,9 +238,9 @@ describe("Practice Form Tests", () => {
         .typeLastName(formData.lastName)
         .typeUserEmail(formData.userEmail)
         .checkGenderMale()
-        .typePhoneNumber(formData.userNumber)
+        .typePhoneNumber(formData.phoneNumber)
         .typeSubjects(formData.subjects)
-        .clickUploadPicture(formData.imageURL)
+        .selectFileOfUploadPicture(formData.imageURL)
         .typeCurrentAddress(formData.address)
         .clickSelectState()
         .clickStateNRC()
@@ -255,11 +266,11 @@ describe("Practice Form Tests", () => {
         .typeLastName(formData.lastName)
         .typeUserEmail(formData.userEmail)
         .checkGenderMale()
-        .typePhoneNumber(formData.userNumber)
+        .typePhoneNumber(formData.phoneNumber)
         .typeSubjects(formData.subjects)
         .checkHobbiesSport()
         .checkHobbiesMusic()
-        .clickUploadPicture(formData.imageURL)
+        .selectFileOfUploadPicture(formData.imageURL)
         .clickSelectState()
         .clickStateNRC()
         .clickSelectCity()
@@ -278,11 +289,11 @@ describe("Practice Form Tests", () => {
         .typeLastName(formData.lastName)
         .typeUserEmail(formData.userEmail)
         .checkGenderMale()
-        .typePhoneNumber(formData.userNumber)
+        .typePhoneNumber(formData.phoneNumber)
         .typeSubjects(formData.subjects)
         .checkHobbiesSport()
         .checkHobbiesMusic()
-        .clickUploadPicture(formData.imageURL)
+        .selectFileOfUploadPicture(formData.imageURL)
         .typeCurrentAddress(formData.bigText)
         .clickSelectState()
         .clickStateNRC()
@@ -301,11 +312,11 @@ describe("Practice Form Tests", () => {
         .typeLastName(formData.lastName)
         .typeUserEmail(formData.userEmail)
         .checkGenderMale()
-        .typePhoneNumber(formData.userNumber)
+        .typePhoneNumber(formData.phoneNumber)
         .typeSubjects(formData.subjects)
         .checkHobbiesSport()
         .checkHobbiesMusic()
-        .clickUploadPicture(formData.imageURL)
+        .selectFileOfUploadPicture(formData.imageURL)
         .typeCurrentAddress(formData.address)
         .clickSelectState()
         .clickStateNRC()

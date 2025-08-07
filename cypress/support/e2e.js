@@ -17,6 +17,8 @@
 import "./commands";
 
 Cypress.on("uncaught:exception", (err, runnable) => {
-  // игнорируем ошибки сторонних скриптов
-  return false;
+  // если в сообщении об ошибке есть "Script error", игнорируем её
+  if (err.message.includes("Script error")) {
+    return false;
+  }
 });

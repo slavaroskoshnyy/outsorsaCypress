@@ -104,7 +104,7 @@ class Form {
     return this;
   }
 
-  clickUploadPicture(imageURL) {
+  selectFileOfUploadPicture(imageURL) {
     this.getUploadPicture().selectFile(imageURL);
     return this;
   }
